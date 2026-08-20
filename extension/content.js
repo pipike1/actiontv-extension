@@ -1,6 +1,16 @@
 (function() {
     console.log('ActionTV Shield Content: Script loading...');
     
+    // ===== DETECTION MARKERS =====
+    // Let the website know the extension is installed
+    window.__ACTIONTV_SHIELD__ = true;
+    document.documentElement.setAttribute('data-actiontv-shield', 'true');
+    try {
+        document.cookie = "actiontv_shield=active; path=/; max-age=3600";
+    } catch(e) {}
+    console.log('ActionTV Shield: Detection markers injected');
+    // ==============================
+    
     let lastProcessedFilmId = null;
     
     function sendFilmData(data) {
@@ -35,6 +45,7 @@
         });
     }
     
+    // Intercept XHR
     const originalOpen = XMLHttpRequest.prototype.open;
     const originalSend = XMLHttpRequest.prototype.send;
     
@@ -58,6 +69,7 @@
         return originalSend.apply(this, arguments);
     };
     
+    // Intercept fetch
     const originalFetch = window.fetch;
     window.fetch = async function(...args) {
         const url = args[0];
@@ -80,12 +92,20 @@
         return originalFetch.apply(this, args);
     };
     
+    // Poll for URL changes – supports /player/ and /info/ pages
     let lastFilmId = null;
     let pollAttempts = 0;
     
     setInterval(() => {
         const url = window.location.href;
-        const match = url.match(/\/player\/([a-f0-9]+)/i);
+        
+        // Check for /player/{filmId}/{season}/{part} or /player/{filmId}
+        let match = url.match(/\/player\/([a-f0-9]+)/i);
+        
+        // If not player, check /info/{filmId}
+        if (!match) {
+            match = url.match(/\/info\/([a-f0-9]+)/i);
+        }
         
         if (match && match[1] !== lastFilmId) {
             const newFilmId = match[1];
