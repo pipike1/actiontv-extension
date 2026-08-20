@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="popup.css">
+    <title>ActionTV Shield</title>
+</head>
+<body>
+    <div class="app-container">
+        <div class="background-overlay" id="bg-overlay"></div>
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="icon128.png" alt="ActionTV Shield" class="sidebar-logo">
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="overview" title="Dashboard">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="nav-item" data-view="protection" title="Protection">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="nav-item" data-view="content" title="Now Playing">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="7" width="20" height="15" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polygon points="10 12 10 16 14 14 10 12" fill="currentColor"/>
+                    </svg>
+                    <span class="notification-dot" id="content-indicator"></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" data-view="about" title="About">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview -->
+            <div class="view active" id="overview-view">
+                <div class="view-header">
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="now-playing-card" id="dashboard-film-card">
+                    <div class="film-backdrop" id="dashboard-backdrop">
+                        <div class="backdrop-overlay">
+                            <div class="film-quick-info">
+                                <h3 id="dashboard-film-title">No Content Playing</h3>
+                                <p id="dashboard-film-meta">Start watching to see details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Blocked</span>
+                        </div>
+                        <div class="stat-value" id="stat-blocked">0</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 16V8C21 6.89543 20.1046 6 19 6H5C3.89543 6 3 6.89543 3 8V16C3 17.1046 3.89543 18 5 18H19C20.1046 18 21 17.1046 21 16Z" stroke="currentColor" stroke-width="2"/>
+                                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>Referers</span>
+                        </div>
+                        <div class="stat-value" id="stat-referer">0</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>Last Sync</span>
+                        </div>
+                        <div class="stat-value small" id="stat-sync">Never</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Rules</span>
+                        </div>
+                        <div class="stat-value" id="stat-rules">0</div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="quick-sync">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M21.5 2V8H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2.5 22V16H8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19.13 8.5C18.42 6.05 16.85 3.96 14.72 2.65C12.59 1.34 10.05 0.89 7.62 1.37C5.19 1.86 3.03 3.24 1.57 5.25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4.87 15.5C5.58 17.95 7.15 20.04 9.28 21.35C11.41 22.66 13.95 23.11 16.38 22.63C18.81 22.14 20.97 20.76 22.43 18.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Sync Config</span>
+                </button>
+
+                <div id="update-notice-overview" class="update-alert hidden">
+                    <div class="alert-content">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <strong>Update Available</strong>
+                            <p id="update-message-overview">New version ready</p>
+                        </div>
+                    </div>
+                    <button id="update-btn-overview">Download</button>
+                </div>
+            </div>
+
+            <!-- Protection -->
+            <div class="view" id="protection-view">
+                <div class="view-header">
+                    <h1>Protection</h1>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-item">
+                        <div class="control-left">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2"/>
+                                <line x1="9" y1="21" x2="9" y2="9" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <div>
+                                <h3>Trackers</h3>
+                                <p><span id="protection-blocked-count">0</span> domains blocked</p>
+                            </div>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="protection-adblock-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="control-item">
+                        <div class="control-left">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 16V8C21 6.89543 20.1046 6 19 6H5C3.89543 6 3 6.89543 3 8V16C3 17.1046 3.89543 18 5 18H19C20.1046 18 21 17.1046 21 16Z" stroke="currentColor" stroke-width="2"/>
+                                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <div>
+                                <h3>Referer</h3>
+                                <p><span id="protection-referer-count">0</span> rules active</p>
+                            </div>
+                        </div>
+                        <div class="status-pill active">Active</div>
+                    </div>
+
+                    <div class="control-item" style="opacity: 0.5; cursor: default; pointer-events: auto;">
+                        <div class="control-left">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <div>
+                                <h3>Watch Progress (coming soon)</h3>
+                                <p>Auto-save and restore playback position</p>
+                            </div>
+                        </div>
+                        <label class="toggle disabled">
+                            <input type="checkbox" id="progress-tracking-toggle" disabled>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div> <!-- control-group CLOSED -->
+
+                <div class="info-card">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <p>All protection features are active and working correctly.</p>
+                </div>
+            </div> <!-- protection-view CLOSED -->
+
+            <!-- Content / Now Playing -->
+            <div class="view" id="content-view">
+                <div id="content-loading" class="content-state">
+                    <svg class="spinner" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" opacity="0.25"/>
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <p>Loading...</p>
+                </div>
+
+                <div id="content-not-found" class="content-state hidden">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="7" width="20" height="15" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <line x1="2" y1="13" x2="22" y2="13" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h2>No Content</h2>
+                    <p>Play something to see details here</p>
+                </div>
+
+                <div id="content-info" class="content-display hidden">
+                    <div class="content-poster" id="content-poster">
+                        <div class="poster-overlay">
+                            <div class="rating">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                                <span id="content-rating">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-body">
+                        <h1 id="content-title">Film Title</h1>
+                        
+                        <div class="meta-row">
+                            <span id="content-year">2024</span>
+                            <span class="separator">•</span>
+                            <span id="content-duration">0h 0m</span>
+                            <span class="separator">•</span>
+                            <span id="content-country">N/A</span>
+                        </div>
+
+                        <div class="genre-list" id="content-genres"></div>
+
+                        <div class="description">
+                            <h3>Synopsis</h3>
+                            <p id="content-desc">No description available.</p>
+                        </div>
+
+                        <div class="episodes-info">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>
+                            </svg>
+                            <span><strong id="content-episodes">0</strong> Episodes</span>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- content-view CLOSED -->
+
+            <!-- About -->
+            <div class="view" id="about-view">
+                <div class="view-header">
+                    <h1>About</h1>
+                </div>
+
+                <div class="about-card">
+                    <img src="icon128.png" alt="ActionTV Shield" class="about-icon">
+                    <h2>ActionTV Shield</h2>
+                    <p class="version-text">Version <span id="about-version">3.5.12</span></p>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Status</span>
+                        <span class="info-value">
+                            <span class="status-dot-inline"></span>
+                            Active
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Config Source</span>
+                        <span class="info-value">actiontv.hu</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Last Updated</span>
+                        <span class="info-value" id="about-last-update">Never</span>
+                    </div>
+                </div>
+
+                <div class="about-footer">
+                    <p>Advanced protection for streaming content</p>
+                    <p class="copyright">© 2026 ActionTV Shield</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

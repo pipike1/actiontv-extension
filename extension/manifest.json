@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "ActionTV Shield",
+  "version": "1.0.0",
+  "description": "ActionTV helper tool for better user experience",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "webNavigation",
+    "tabs",
+    "activeTab",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": []
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://localhost/*", "*://actiontv.hu/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://speedostream1.com/*", "*://speedostream2.com/*"],
+      "js": ["progress-tracker.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
